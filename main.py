@@ -562,7 +562,8 @@ def experiences_page(year):
                 H1("A few good days out"),
                 P(
                     "Things I would genuinely love to do. If you're looking for a gift, "
-                    "pick an outing and book a spot directly with the guide or provider."
+                    "think of this as an inspiration set (even for myself), or actually pick an outing and book a spot directly with the guide or provider."
+                    "If you are looking for gear, that's at the bottom <3."
                 ),
                 P(
                     "Prices and schedules change, so the provider link is the source of truth. "
