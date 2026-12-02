@@ -9,6 +9,7 @@ def site_header():
                 Ul(
                     Li(A("Work", href="/#work")),
                     Li(A("About", href="/#about")),
+                    Li(A("Experiences", href="/experiences")),
                     Li(A("Writing", href="/blog")),
                     Li(A("Contact", href="/#contact")),
                     cls="nav-list",
