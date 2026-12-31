@@ -5,6 +5,9 @@ summary: Code Division Multiple Access from first principles — transcribed tal
 slug: intro-to-cdma
 ---
 
+Many moons ago, when I was working at Reach Power, I looked for inspiration for power delivery optimization 
+algorithms from wherever I could find. One of these sources were the many techniques used in wireless communication 
+to connect multiple users to a cell tower (MIMO, beamforming, etc.). While reading some of that theory, I ran into this neat mathematical idea to encode information for multiple users on a single channel using something called a "spreading sequence". I thought it was aso cute that I dedicated a "lunch-and-learn" session to give a whiteboard colloquium. These are the notes from that talk.   
 <section class="slide-section" markdown="1">
 <div class="slide-plate">
   <div class="slide-index"><span>Slide 01</span></div>
