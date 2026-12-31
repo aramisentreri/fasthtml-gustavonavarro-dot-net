@@ -1,9 +1,35 @@
+import re
 from datetime import date
 from pathlib import Path
 
 import markdown
 
 POSTS_DIR = Path(__file__).parent / "posts"
+
+# Placeholder used to shield LaTeX math from the Markdown processor (which
+# would otherwise treat underscores/asterisks inside formulas as emphasis).
+# The token is plain alphanumerics so Markdown leaves it untouched.
+_MATH_TOKEN = "xMATHSHIELDx{}x"
+_DISPLAY_MATH = re.compile(r"\$\$.+?\$\$", re.DOTALL)
+_INLINE_MATH = re.compile(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)")
+
+
+def _protect_math(text: str) -> tuple[str, list[str]]:
+    store: list[str] = []
+
+    def stash(match: re.Match) -> str:
+        store.append(match.group(0))
+        return _MATH_TOKEN.format(len(store) - 1)
+
+    text = _DISPLAY_MATH.sub(stash, text)
+    text = _INLINE_MATH.sub(stash, text)
+    return text, store
+
+
+def _restore_math(html: str, store: list[str]) -> str:
+    for i, raw in enumerate(store):
+        html = html.replace(_MATH_TOKEN.format(i), raw)
+    return html
 
 
 def _parse_frontmatter(text: str) -> tuple[dict, str]:
@@ -60,10 +86,12 @@ def get_post(slug: str) -> dict | None:
     if not path.exists():
         return None
     post = _load_one(path)
-    post["html"] = markdown.markdown(
-        post["body"],
-        extensions=["fenced_code", "tables", "smarty"],
+    shielded, math_store = _protect_math(post["body"])
+    html = markdown.markdown(
+        shielded,
+        extensions=["fenced_code", "tables", "smarty", "md_in_html"],
     )
+    post["html"] = _restore_math(html, math_store)
     return post
 
 
