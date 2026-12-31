@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Placeholder for a handwritten slide scan">
+  <rect width="1000" height="700" fill="#F5F1E8"/>
+  <rect x="24" y="24" width="952" height="652" fill="none" stroke="#9A958A" stroke-width="2" stroke-dasharray="10 10"/>
+  <g fill="#6B655C" font-family="'IBM Plex Mono', monospace" text-anchor="middle">
+    <text x="500" y="320" font-size="34" letter-spacing="3">PLACEHOLDER SLIDE</text>
+    <text x="500" y="372" font-size="20" fill="#B85C38" letter-spacing="2">drop the real scan here</text>
+    <text x="500" y="420" font-size="16">intro_to_cdma/slide-01.jpg</text>
+  </g>
+  <path d="M120 540 h760" stroke="#9A958A" stroke-width="1.5" opacity="0.5"/>
+  <path d="M120 580 h620" stroke="#9A958A" stroke-width="1.5" opacity="0.5"/>
+  <path d="M120 620 h700" stroke="#9A958A" stroke-width="1.5" opacity="0.5"/>
+</svg>
