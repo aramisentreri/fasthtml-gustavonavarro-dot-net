@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 
 from fasthtml.common import *
@@ -255,7 +256,11 @@ app = fast_app(
         Link(rel="stylesheet", href=FONTS_LINK),
         Link(rel="stylesheet", href="/styles.css"),
     ),
-    live=True,
+    # Live-reload is a dev-only feature: it opens a WebSocket and reloads the
+    # page whenever that connection drops. Behind a deployment proxy the socket
+    # keeps dropping, which reloads the page every few seconds. Keep it off in
+    # production; enable locally with DEV_LIVE_RELOAD=1.
+    live=os.environ.get("DEV_LIVE_RELOAD") == "1",
 )[0]
 
 rt = app.route
