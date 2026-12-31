@@ -619,6 +619,19 @@ def blog_post(slug: str):
 
     return (
         Title(f"{post['title']} | Gustavo Navarro"),
+        Script(
+            "window.MathJax = {"
+            "tex: {inlineMath: [['$', '$'], ['\\\\(', '\\\\)']], "
+            "displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']]}, "
+            "svg: {fontCache: 'global'}, "
+            "options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}"
+            "};"
+        ),
+        Script(
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js",
+            id="MathJax-script",
+            **{"async": True},
+        ),
         site_header(),
         Main(
             Article(
